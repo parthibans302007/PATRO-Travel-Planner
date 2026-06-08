@@ -1,0 +1,78 @@
+body {
+    margin: 0px;
+    min-height: 100vh;
+    background-image: url(bg.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 180px;
+    padding-right: 180px;
+    border-bottom: 1px solid rgb(174, 166, 166);
+    height: 80px;
+    width: auto;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: rgb(221, 252, 253);
+}
+nav ul{
+    flex:1;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+nav li{
+    cursor:pointer;
+}
+
+.left {
+    display: flex;
+    gap: 15px;
+    padding-right: 20px;
+}
+
+.left svg {
+    height: 50px;
+    width: auto;
+}
+.left li{
+    list-style: none;
+    display:flex;
+    text-align: center;
+}
+
+.search {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid black;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+.menu {
+    display: flex;
+    gap: 15px;
+}
+
+.right svg {
+    height: 10px;
+    width: 10px;
+    padding: 5px;
+}
+
+.right input {
+    border: none;
+    background: transparent;
+
+}
+.sbox{
+    text-align: center;
+}
