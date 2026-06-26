@@ -5,6 +5,13 @@ const app = express();
 
 app.use(express.json());
 
+app.use((req, res, next) => {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+  next();
+});
+
 app.use(express.static(__dirname));
 
 const destinations = {
@@ -108,12 +115,44 @@ const destinations = {
         budget: "₹10,000 - ₹30,000",
         bestTime: "October - March",
         places: ["India Gate","Red Fort","Qutub Minar","Lotus Temple","Akshardham"]
+    },
+    "ladakh": {
+        budget: "₹15,000 - ₹35,000",
+        bestTime: "June - September",
+        places: ["Leh Palace", "Pangong Lake", "Nubra Valley", "Khardung La", "Magnetic Hill"]
+    },
+    "andaman": {
+        budget: "₹15,000 - ₹40,000",
+        bestTime: "October - May",
+        places: ["Havelock Island", "Radhanagar Beach", "Cellular Jail", "Neil Island", "Baratang Island"]
     }
 };
 app.get("/api/destination/:city", (req, res) => {
   const city = req.params.city.toLowerCase().trim();
 
-  const result = destinations[city];
+  // 1. Direct match on key
+  let result = destinations[city];
+
+  // 2. Substring match on key
+  if (!result) {
+    const matchedKey = Object.keys(destinations).find(key => 
+      key.includes(city) || city.includes(key)
+    );
+    if (matchedKey) {
+      result = destinations[matchedKey];
+    }
+  }
+
+  // 3. Search in the places array of all destinations
+  if (!result) {
+    const matchedKey = Object.keys(destinations).find(key => {
+      const placesLower = destinations[key].places.map(p => p.toLowerCase());
+      return placesLower.some(p => p.includes(city) || city.includes(p));
+    });
+    if (matchedKey) {
+      result = destinations[matchedKey];
+    }
+  }
 
   if (!result) {
     return res.status(404).json({

@@ -4,73 +4,169 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Patro Travel planner</title>
+  <title>PATRO Travel Planner - Your Smart Travel Guide</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
   <link rel="stylesheet" href="pr.css">
 </head>
 
 <body>
- <nav>
+  <script>
+    if(localStorage.getItem("isLoggedIn") !== "true"){
+        window.location.href = "login.html";
+    }
+  </script>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <nav>
     <div class="logo">PATRO</div>
 
-    <ul>
-        <li><a href="pr.html">Home</a></li>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="pr.html" class="active">Home</a></li>
         <li><a href="search.html">Explore</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li><a href="#" onclick="logout()" class="btn-logout">Logout</a></li>
     </ul>
-</nav>
+
+    <div class="hamburger" id="hamburgerBtn" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+  </nav>
+
+  <!-- Main Hero & Explorer Sections -->
   <div class="mainc">
     <div class="m1">
-      <h1 class="mt">One app for all your travel planning needs</h1>
-      <p>Create detailed itineraries, explore user-shared guides, and manage your bookings seamlessly — all in one
-        place.</p>
+      <h1 class="mt">One App for All Your Travel Planning Needs</h1>
+      <p>Create detailed itineraries, explore user-shared guides, and manage your bookings seamlessly — all in one place.</p>
       <button class="start" onclick="window.location.href='search.html'">
         Start planning
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
       </button>
     </div>
 
     <div class="m2">
-      <h1>Explore hundreds of places to visit
-        for every corner of the world</h1>
+      <h1>Explore Hundreds of Places</h1>
+      <p class="section-subtitle">Find inspiration for your next getaway from every corner of the world</p>
+      
       <div class="pbox">
-    <div class="p1"><span>Goa</span></div>
-    <div class="p2"><span>Kerala</span></div>
-    <div class="p3"><span>Ladakh</span></div>
-    <div class="p4"><span>Ooty</span></div>
-    <div class="p5"><span>Jaipur</span></div>
-    <div class="p6"><span>Manali</span></div>
-    <div class="p7"><span>Andaman</span></div>
-</div>
+        <div class="p1" onclick="selectDestination('Goa')"><span>Goa</span></div>
+        <div class="p2" onclick="selectDestination('Kerala')"><span>Kerala</span></div>
+        <div class="p3" onclick="selectDestination('Ladakh')"><span>Ladakh</span></div>
+        <div class="p4" onclick="selectDestination('Ooty')"><span>Ooty</span></div>
+        <div class="p5" onclick="selectDestination('Jaipur')"><span>Jaipur</span></div>
+        <div class="p6" onclick="selectDestination('Manali')"><span>Manali</span></div>
+        <div class="p7" onclick="selectDestination('Andaman')"><span>Andaman</span></div>
+      </div>
     </div>
   </div>
-<section id="about" class="about-section">
-    <h2>About PATRO</h2>
 
-    <p>
-        PATRO is a smart travel planning platform that helps travelers
-        discover destinations, estimate budgets, find the best time to visit,
-        and explore popular attractions all in one place.
-    </p>
+  <!-- About Section -->
+  <section id="about" class="about-section">
+      <div class="section-container">
+          <h2>About PATRO</h2>
+          <div class="accent-bar"></div>
+          <p>
+              PATRO is a smart travel planning platform that helps travelers
+              discover destinations, estimate budgets, find the best time to visit,
+              and explore popular attractions all in one place.
+          </p>
+          <p>
+              Our goal is to simplify travel planning and help users create
+              memorable trips with ease. We gather top itineraries and real-time guidance
+              so you can focus on the adventure.
+          </p>
+      </div>
+  </section>
 
-    <p>
-        Our goal is to simplify travel planning and help users create
-        memorable trips with ease.
-    </p>
-</section>
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+      <div class="section-container">
+          <h2>Contact Us</h2>
+          <div class="accent-bar"></div>
+          
+          <div class="contact-card">
+              <div class="contact-item">
+                  <div class="icon-wrapper">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  </div>
+                  <div>
+                      <h4>Email</h4>
+                      <p>support@patrotravel.com</p>
+                  </div>
+              </div>
 
-<section id="contact" class="contact-section">
-    <h2>Contact Us</h2>
+              <div class="contact-item">
+                  <div class="icon-wrapper">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  </div>
+                  <div>
+                      <h4>Phone</h4>
+                      <p>+91 98765 43210</p>
+                  </div>
+              </div>
 
-    <div class="contact-card">
-        <p><strong>Email:</strong> support@patrotravel.com</p>
-        <p><strong>Phone:</strong> +91 98765 43210</p>
-        <p><strong>Location:</strong> Tamil Nadu, India</p>
-    </div>
-</section>
+              <div class="contact-item">
+                  <div class="icon-wrapper">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  </div>
+                  <div>
+                      <h4>Location</h4>
+                      <p>Tamil Nadu, India</p>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
 
-<footer>
-    <p>© 2026 PATRO Travel Planner. All Rights Reserved.</p>
-</footer>
+  <!-- Footer -->
+  <footer>
+      <p>© 2026 PATRO Travel Planner. All Rights Reserved. Made for modern adventurers.</p>
+  </footer>
+
+  <script>
+    function logout(){
+        localStorage.removeItem("isLoggedIn");
+        window.location.href = "login.html";
+    }
+
+    function selectDestination(city) {
+        localStorage.setItem("city", city);
+        window.location.href = "trip.html";
+    }
+
+    function toggleMenu() {
+        const navLinks = document.getElementById("navLinks");
+        const hamburger = document.getElementById("hamburgerBtn");
+        navLinks.classList.toggle("active");
+        hamburger.classList.toggle("active");
+    }
+
+    // Smooth scroll for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+                // Close mobile menu if open
+                document.getElementById("navLinks").classList.remove("active");
+                document.getElementById("hamburgerBtn").classList.remove("active");
+
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80, // offset for sticky nav
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+  </script>
 </body>
 
-</html>>
+</html>
