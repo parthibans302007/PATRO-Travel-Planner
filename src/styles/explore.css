@@ -1,0 +1,380 @@
+.explore-page {
+    min-height: 100vh;
+    background: var(--bg-light);
+}
+
+/* Hero Section */
+.explore-page .hero {
+    height: 70vh;
+    background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.7), rgba(79, 70, 229, 0.4)), url("../../ld.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    position: relative;
+}
+
+.explore-page .overlay {
+    color: white;
+    max-width: 700px;
+    width: 100%;
+    animation: exploreFadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes exploreFadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.explore-page .overlay h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+.explore-page .overlay span {
+    color: #818cf8;
+}
+
+.explore-page .overlay p {
+    margin-top: 15px;
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+/* Search Bar Styling */
+.explore-page .trip-search-wrapper {
+    margin-top: 40px;
+    max-width: 600px;
+    width: 100%;
+}
+
+.explore-page .trip-search {
+    background: white;
+    padding: 10px;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.explore-page .search-input-container {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    padding-left: 20px;
+}
+
+.explore-page .search-icon {
+    color: var(--text-muted);
+    margin-right: 12px;
+}
+
+.explore-page .trip-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text-dark);
+    background: transparent;
+}
+
+.explore-page .trip-search input::placeholder {
+    color: #94a3b8;
+}
+
+.explore-page .trip-search button {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--primary), #6366f1);
+    color: white;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+    transition: all 0.3s ease;
+}
+
+.explore-page .trip-search button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+    background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+}
+
+/* Popular Section */
+.explore-page .popular {
+    padding: 80px 0;
+    background: white;
+}
+
+.explore-page .popular h2, .explore-page .features h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.explore-page .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.explore-page .card {
+    background: white;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    border: 1px solid rgba(15, 23, 42, 0.04);
+}
+
+.explore-page .card-image-wrapper {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    position: relative;
+}
+
+.explore-page .card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.explore-page .card-content {
+    padding: 24px;
+}
+
+.explore-page .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.explore-page .card h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.explore-page .card p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* Card Hover Animations */
+.explore-page .card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(15, 23, 42, 0.08);
+}
+
+.explore-page .card:hover img {
+    transform: scale(1.08);
+}
+
+/* Features Section */
+.explore-page .features {
+    padding: 80px 0;
+    background: var(--bg-light);
+}
+
+.explore-page .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.explore-page .feature {
+    background: white;
+    text-align: center;
+    padding: 40px 30px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    border: 1px solid rgba(15, 23, 42, 0.03);
+    transition: all 0.3s ease;
+}
+
+.explore-page .feature:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.explore-page .feature-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+    display: inline-block;
+    width: 80px;
+    height: 80px;
+    line-height: 80px;
+    background: var(--bg-light);
+    border-radius: 50%;
+}
+
+.explore-page .feature h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.explore-page .feature p {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Featured Ladakh Banner Card */
+.explore-page .featured-banner-wrapper {
+    padding: 80px 0;
+    background: white;
+}
+
+.explore-page .featured {
+    background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.5)), url("../../ld.png");
+    background-size: cover;
+    background-position: center;
+    border-radius: var(--radius-lg);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.explore-page .featured-overlay {
+    padding: 80px 40px;
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.explore-page .featured h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.explore-page .featured p {
+    font-size: 17px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+.explore-page .featured button {
+    padding: 15px 36px;
+    border: none;
+    border-radius: 50px;
+    background: white;
+    color: var(--text-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.explore-page .featured button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    background: var(--primary);
+    color: white;
+}
+
+/* Responsive - Tablets */
+@media (max-width: 1024px) {
+    .explore-page .overlay h1 {
+        font-size: 48px;
+    }
+    
+    .explore-page .cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    
+    .explore-page .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+/* Responsive - Mobile Devices */
+@media (max-width: 768px) {
+    .explore-page .hero {
+        height: 60vh;
+        padding: 0 20px;
+    }
+
+    .explore-page .overlay h1 {
+        font-size: 38px;
+    }
+
+    .explore-page .overlay p {
+        font-size: 16px;
+    }
+
+    .explore-page .trip-search {
+        flex-direction: column;
+        border-radius: var(--radius-lg);
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .explore-page .search-input-container {
+        padding-left: 0;
+        width: 100%;
+    }
+
+    .explore-page .trip-search button {
+        width: 100%;
+    }
+
+    .explore-page .cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .explore-page .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .explore-page .featured h2 {
+        font-size: 32px;
+    }
+
+    .explore-page .featured p {
+        font-size: 15px;
+    }
+}

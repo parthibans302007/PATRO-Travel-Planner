@@ -12,7 +12,44 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use(express.static(__dirname));
+// In-memory user database
+const users = [
+  { username: "hello", password: "1234" }
+];
+
+app.post("/api/auth/register", (req, res) => {
+  const { username, password } = req.body;
+  if (!username || !password) {
+    return res.status(400).json({ message: "Username and password are required" });
+  }
+
+  const normalizedUser = username.toLowerCase().trim();
+  const userExists = users.some(u => u.username.toLowerCase() === normalizedUser);
+  if (userExists) {
+    return res.status(400).json({ message: "Username is already taken" });
+  }
+
+  users.push({ username, password });
+  res.status(201).json({ message: "User registered successfully" });
+});
+
+app.post("/api/auth/login", (req, res) => {
+  const { username, password } = req.body;
+  if (!username || !password) {
+    return res.status(400).json({ message: "Username and password are required" });
+  }
+
+  const normalizedUser = username.toLowerCase().trim();
+  const user = users.find(u => u.username.toLowerCase() === normalizedUser);
+
+  if (!user || user.password !== password) {
+    return res.status(401).json({ message: "Invalid username or password" });
+  }
+
+  res.json({ message: "Login successful", username: user.username });
+});
+
+app.use(express.static(path.join(__dirname, "dist")));
 
 const destinations = {
     "andhra pradesh": {
@@ -127,7 +164,47 @@ const destinations = {
         places: ["Havelock Island", "Radhanagar Beach", "Cellular Jail", "Neil Island", "Baratang Island"]
     }
 };
-app.get("/api/destination/:city", (req, res) => {
+async function getRealAttractions(city) {
+  const url = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(city)}+tourist+attractions&utf8=&format=json&origin=*`;
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    const results = data.query.search || [];
+    
+    let landmarkTitles = results
+      .map(r => r.title)
+      .filter(title => {
+        const lower = title.toLowerCase();
+        return (
+          !lower.includes("list of") &&
+          !lower.includes("lists of") &&
+          !lower.includes("tourist attraction") &&
+          !lower.includes("tourism") &&
+          !lower.includes("demographics") &&
+          !lower.includes("geography") &&
+          !lower.includes("history of") &&
+          lower !== city.toLowerCase()
+        );
+      });
+      
+    if (landmarkTitles.length > 0) {
+      return landmarkTitles.slice(0, 5);
+    }
+  } catch (err) {
+    console.error("Wikipedia fetch failed, fallback to mock attractions:", err);
+  }
+  
+  const formattedCity = city.charAt(0).toUpperCase() + city.slice(1).toLowerCase();
+  return [
+    `Downtown ${formattedCity}`,
+    `${formattedCity} Gardens`,
+    `Old Town ${formattedCity}`,
+    `${formattedCity} Viewpoint`,
+    `Museum of ${formattedCity}`
+  ];
+}
+
+app.get("/api/destination/:city", async (req, res) => {
   const city = req.params.city.toLowerCase().trim();
 
   // 1. Direct match on key
@@ -155,18 +232,44 @@ app.get("/api/destination/:city", (req, res) => {
   }
 
   if (!result) {
-    return res.status(404).json({
-      message: "Destination not found"
-    });
+    const formattedCity = city.charAt(0).toUpperCase() + city.slice(1);
+    const hash = city.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+    const budgetRanges = [
+      "₹12,000 - ₹35,000",
+      "₹15,000 - ₹40,000",
+      "₹10,000 - ₹30,000",
+      "₹20,000 - ₹50,000",
+      "₹8,000 - ₹25,000"
+    ];
+    const seasons = [
+      "October - March",
+      "November - February",
+      "September - April",
+      "March - June",
+      "June - September",
+      "October - May"
+    ];
+
+    const realPlaces = await getRealAttractions(city);
+
+    result = {
+      budget: budgetRanges[hash % budgetRanges.length],
+      bestTime: seasons[hash % seasons.length],
+      places: realPlaces
+    };
   }
 
   res.json(result);
 });
 
-app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "pr.html"));
+app.use((req, res, next) => {
+  if (req.path.startsWith("/api")) {
+    return next();
+  }
+  res.sendFile(path.join(__dirname, "dist", "index.html"));
 });
 
-app.listen(5000, () => {
-  console.log("Server running on http://localhost:5000");
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
